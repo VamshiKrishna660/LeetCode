@@ -5,22 +5,22 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    def levelOrder(self, root: Optional[TreeNode]) -> List[List[int]]:
+    def levelOrder(self, root: TreeNode | None) -> list[list[int]]:
         if not root:
             return []
-        q = deque([root])
-        levels = [[root.val]]
-        temp = deque()
 
-        while q:
-            node = q.popleft()
-            if node.left:
-                temp.append(node.left)
-            if node.right:
-                temp.append(node.right)
-            if not q:
-                if temp:
-                    levels.append([n.val for n in temp])
-                q = temp
-                temp = deque()
-        return levels
+        queue = deque([root])
+        res = []
+
+        while queue:
+            level = []
+            for i in range(len(queue)):
+                node = queue.popleft()
+                level.append(node.val)
+                if node.left:
+                    queue.append(node.left)
+                if node.right:
+                    queue.append(node.right)
+            
+            res.append(level)
+        return res 
